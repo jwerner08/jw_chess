@@ -129,16 +129,18 @@ function Chessboard(): ReactElement {
   for (let row = 0; row < 8; row++) {
     for (let col = 0; col < 8; col++) {
       const isDarkSquare = (row + col) % 2 !== 0;
-      const squareClass = isDarkSquare ? 'bg-gray-600' : 'bg-gray-200';
       
       const isSelected = selectedSquare && selectedSquare.row === row && selectedSquare.col === col;
       const isLegalMoveSquare = isLegalMove(row, col);
       
-      let highlightClass = '';
+      let squareStyle: React.CSSProperties = {
+        backgroundColor: isDarkSquare ? '#769656' : '#eeeed2'
+      };
+      
       if (isSelected) {
-        highlightClass = 'ring-4 ring-yellow-400';
+        squareStyle.boxShadow = 'inset 0 0 0 4px #f59e0b';
       } else if (isLegalMoveSquare) {
-        highlightClass = 'ring-2 ring-green-400';
+        squareStyle.boxShadow = 'inset 0 0 0 3px #22c55e';
       }
 
       const piece = gameState.board[row][col];
@@ -147,12 +149,13 @@ function Chessboard(): ReactElement {
       squares.push(
         <div 
           key={`${row}-${col}`} 
-          className={`w-16 h-16 ${squareClass} ${highlightClass} flex items-center justify-center cursor-pointer relative hover:opacity-80 transition-opacity`}
+          className="w-16 h-16 flex items-center justify-center cursor-pointer relative hover:opacity-80 transition-opacity"
+          style={squareStyle}
           onClick={() => handleSquareClick(row, col)}
         >
           {pieceImage && <img className="w-14 h-14" src={pieceImage} alt="" />}
           {isLegalMoveSquare && !piece && (
-            <div className="w-4 h-4 bg-green-500 rounded-full opacity-50" />
+            <div className="w-4 h-4 bg-green-500 rounded-full opacity-70" />
           )}
         </div>
       );
